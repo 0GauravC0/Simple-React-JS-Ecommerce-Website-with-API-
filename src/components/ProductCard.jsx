@@ -1,7 +1,12 @@
 import {Link} from "react-router-dom";
+import { useCart } from "../context/CartContext";
 
 
 function ProductCard({product}) {
+    const { addToCart,cartItems } = useCart();
+    const productInCart = cartItems.find((item)=> item.id === product.id);
+    const productQuantityLabel = productInCart ? `(${productInCart.quantity})`: '';
+
     return (
             <div className={'product-card'}>
                 <img src={product.image} alt={product.name} className={'product-card-image'}/>
@@ -10,7 +15,7 @@ function ProductCard({product}) {
                     <p className={'product-card-price'}>₹ {Math.floor(product.price)}</p>
                     <div className={'product-card-actions'}>
                         <Link className={'btn btn-secondary'} to={`/product-details/${product.id}`}>View Details</Link>
-                        <button className={'btn btn-primary'}>Add to cart</button>
+                        <button onClick={()=> addToCart(product.id)} className={'btn btn-primary'}>Add to cart {productQuantityLabel}</button>
                     </div>
                 </div>
             </div>

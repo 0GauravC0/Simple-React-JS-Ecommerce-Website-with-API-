@@ -7,11 +7,13 @@ import Navbar from "./components/Navbar.jsx";
 import AuthProvider from "./context/AuthContext.jsx";
 import AboutUsPage from "./pages/AboutUsPage.jsx";
 import ProductDetails from "./pages/ProductDetails.jsx";
+import CartProvider from './context/CartContext.jsx';
 
 function App() {
   return (
      <AuthProvider>
-         <div className='app'>
+        <CartProvider>
+               <div className='app'>
              <Navbar/>
              <Routes>
                  <Route path='/' element={<Home/>}/>
@@ -21,6 +23,7 @@ function App() {
                  <Route path='/product-details/:id' element={<ProductDetails/>}/>
              </Routes>
          </div>
+        </CartProvider>
      </AuthProvider>
   );
 }

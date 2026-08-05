@@ -12,8 +12,7 @@ export default function Navbar (){
           <div className='navbar-container'>
               <Link to={'/'} className={'navbar-brand'}>ShopHub22</Link>
               <div className={'navbar-links'}>
-                  <Link to={'/about'} className={'navbar-link'}>About</Link>
-                  <Link to={'/checkout'} className={'navbar-link'}>Cart</Link>
+                  <Link to={'/checkout'} className={'navbar-link'}>Checkout</Link>
               </div>
               {user ? <><div className={'welcome-text'}>
                       <p >Welcome back {user.email.slice(0,8).toUpperCase()}</p>

@@ -309,11 +309,15 @@ body {
 
 .checkout-item {
   display: flex;
+  justify-content: space-between;
   gap: 1rem;
   padding: 1.5rem 0;
   border-bottom: 1px solid #eee;
 }
-
+.checkout-item-content{
+  display: flex;
+  gap: 20px;
+}
 .checkout-item:last-child {
   border-bottom: none;
 }
